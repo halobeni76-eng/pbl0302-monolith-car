@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Daftar Mobil{% endblock %}
+{% block content %}
+<div class="top-bar">
+  <h1>🚗 Daftar Mobil</h1>
+  <a href="/cars/add" class="btn btn-green">+ Tambah Mobil</a>
+</div>
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Brand</th>
+        <th>Model</th>
+        <th>Harga (USD)</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for car in rows %}
+      <tr>
+        <td style="color:var(--text-muted)">{{ car.id }}</td>
+        <td>{{ car.carname }}</td>
+        <td>{{ car.carbrand }}</td>
+        <td>{{ car.carmodel }}</td>
+        <td>{{ car.carprice }}</td>
+        <td style="display:flex;gap:0.5rem;">
+          <a href="/cars/edit/{{ car.id }}" class="btn btn-yellow">Edit</a>
+          <a href="/cars/delete/{{ car.id }}" class="btn btn-red" onclick="return confirm('Hapus data ini?')">Hapus</a>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem">Belum ada data.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

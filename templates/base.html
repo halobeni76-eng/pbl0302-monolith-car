@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PBL0302 — Monolith Car CRUD menggunakan Flask dan SQLite. Framework: Python[1]">
+  <title>PBL0302 — Car CRUD | {% block title %}{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117; --surface: #161b22; --surface2: #21262d;
+      --border: #30363d; --accent: #238636; --accent-hover: #2ea043;
+      --danger: #da3633; --warning: #e3b341;
+      --text: #c9d1d9; --text-muted: #8b949e; --text-head: #f0f6fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    nav {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.75rem 2rem; display: flex; align-items: center; gap: 1.5rem;
+    }
+    .nav-brand { font-weight: 700; color: var(--text-head); font-size: 1rem; text-decoration: none; }
+    nav a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; padding: 0.3rem 0.6rem; border-radius: 6px; transition: color 0.2s, background 0.2s; }
+    nav a:hover { color: var(--text-head); background: var(--surface2); }
+    main { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; }
+    h1 { font-size: 1.5rem; font-weight: 700; color: var(--text-head); margin-bottom: 1.5rem; }
+    h2 { font-size: 1.1rem; font-weight: 600; color: var(--text-head); margin-bottom: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { background: var(--surface2); text-align: left; padding: 0.7rem 1rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    td { padding: 0.7rem 1rem; border-bottom: 1px solid rgba(48,54,61,0.5); }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(33,38,45,0.6); }
+    .btn { display: inline-block; padding: 0.45rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.15s, transform 0.1s; }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-green  { background: var(--accent); color: #fff; border-color: var(--accent-hover); }
+    .btn-yellow { background: #856404; color: #f0c000; border-color: var(--warning); }
+    .btn-red    { background: rgba(218,54,51,0.15); color: var(--danger); border-color: var(--danger); }
+    .btn-gray   { background: var(--surface2); color: var(--text); border-color: var(--border); }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.3rem; }
+    input[type=text] {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.55rem 0.9rem; color: var(--text); font-size: 0.9rem; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(35,134,54,0.2); }
+    .alert { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem; }
+    .alert-success { background: rgba(35,134,54,0.12); color: #3fb950; border: 1px solid rgba(35,134,54,0.3); }
+    .alert-danger  { background: rgba(218,54,51,0.12); color: #f85149; border: 1px solid rgba(218,54,51,0.3); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    footer { text-align: center; margin-top: 3rem; padding: 1.5rem; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/cars">🚗 PBL0302</a>
+  <a href="/cars">List</a>
+  <a href="/cars/add">Tambah</a>
+  <a href="/cars/search">Cari</a>
+</nav>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>PBL0302 — PABW GN2526 &nbsp;|&nbsp; Framework: <strong>Python[1]</strong> (Flask + SQLite3)</footer>
+</body>
+</html>

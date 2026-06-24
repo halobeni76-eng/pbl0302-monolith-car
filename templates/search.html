@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Cari Mobil{% endblock %}
+{% block content %}
+<h1 style="text-align:center">🔍 Cari Mobil</h1>
+<form method="GET" action="/cars/search" style="display:flex;gap:0.75rem;margin-bottom:1.25rem;justify-content:center">
+  <input type="text" name="q" placeholder="Cari nama, brand, atau model..." value="{{ query }}" style="max-width:360px">
+  <button type="submit" class="btn btn-green">Cari</button>
+  {% if query %}<a href="/cars/search" class="btn btn-gray">Reset</a>{% endif %}
+</form>
+
+{% if query %}
+<p style="color:var(--text-muted);margin-bottom:1rem;font-size:0.9rem">
+  {{ rows|length }} hasil untuk <strong style="color:var(--text)">"{{ query }}"</strong>
+</p>
+{% endif %}
+
+{% if rows %}
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nama</th><th>Brand</th><th>Model</th><th>Harga (USD)</th><th>Aksi</th></tr>
+    </thead>
+    <tbody>
+    {% for car in rows %}
+      <tr>
+        <td style="color:var(--text-muted)">{{ car.id }}</td>
+        <td>{{ car.carname }}</td>
+        <td>{{ car.carbrand }}</td>
+        <td>{{ car.carmodel }}</td>
+        <td>{{ car.carprice }}</td>
+        <td><a href="/cars/edit/{{ car.id }}" class="btn btn-yellow">Edit</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif query %}
+<p style="color:var(--text-muted)">Tidak ada data yang cocok.</p>
+{% endif %}
+{% endblock %}
